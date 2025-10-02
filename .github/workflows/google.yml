@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IBPS PO 2025 - Banking Updates Quiz with Explanations</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+    h1 { color: #003366; }
+    .question { margin-bottom: 15px; padding: 10px; border: 1px solid #ccc; border-radius: 8px; background: #fff; }
+    .options label { display: block; margin: 5px 0; padding: 4px; border-radius: 5px; }
+    .correct { background-color: #d4edda; }
+    .wrong { background-color: #f8d7da; }
+    .explanation { margin-top: 5px; font-size: 14px; font-style: italic; color: #333; display: none; }
+    button { margin-top: 20px; padding: 10px 15px; font-size: 16px; cursor: pointer; background: #003366; color: #fff; border: none; border-radius: 5px; }
+    #result { margin-top: 20px; font-size: 18px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>IBPS PO Mains 2025 – Current Banking Updates Quiz</h1>
+  <form id="quizForm">
+    <div id="quiz"></div>
+    <button type="button" onclick="checkAnswers()">Submit Test</button>
+  </form>
+  <div id="result"></div>
+
+  <script>
+    const questions = [
+      {q:"Banking Laws (Amendment) Act, 2025 makes changes to which?", o:["Banking Regulation Act","RBI Act","Five statutes including RBI Act etc.","Cooperative Societies Act"], a:2, e:"It amends five statutes including the RBI Act to strengthen governance & depositor protection."},
+      {q:"RBI’s Digital Lending Directions, 2025 best described as:", o:["Effective Jan 2025","Unified code with phased provisions","Applies only to PSBs","Deregulated rates"], a:1, e:"It’s a unified framework effective Jan 2025 with phased implementation."},
+      {q:"New RBI norms allow spread change:", o:["Fixed permanently","Not for 5 years","Non-credit risk spread reduced earlier","Only upward"], a:2, e:"Banks can now reduce non-credit risk spreads earlier, aiding faster transmission."},
+      {q:"Digital payment authentication 2026 allows:", o:["SMS OTP only","Risk-based checks beyond 2FA","No authentication small payments","Biometric only"], a:1, e:"RBI moved towards risk-based checks, not only 2FA, from Jan 2026."},
+      {q:"Cheque clearing Oct 2025:", o:["Discontinued","Continuous clearing","5% fee","Only digital"], a:1, e:"Cheque clearing shifted to a 24x7 continuous basis in Oct 2025."},
+      {q:"Bank for USD clearance at GIFT City:", o:["SBI","HDFC","Standard Chartered India","ICICI"], a:2, e:"Standard Chartered India became the first to provide USD clearing at GIFT City IFSC."},
+      {q:"New buffer for digital deposits:", o:["10%","5%","2.5%","0.5%"], a:2, e:"A 2.5% buffer was mandated to strengthen stability of digital banks."},
+      {q:"RBI liquidity measure Mar 2025:", o:["Ban loans","OMO+FX swaps","Repo hike","Forced hikes"], a:1, e:"RBI used OMO sales & FX swaps to manage liquidity in Mar 2025."},
+      {q:"Reactivating inoperative accounts:", o:["Only branch","Video KYC/any branch/BC","Cannot","Court order"], a:1, e:"RBI allowed reactivation via Video KYC, any branch or Business Correspondent."},
+      {q:"Loans against gold allowed to:", o:["Nobody","Jewellers","Businesses using gold","RBI fixed rate"], a:2, e:"RBI allowed jewellers/businesses engaged in gold trade to access such loans."},
+      {q:"Not a feature of Digital Lending Directions:", o:["Disclosure","Cooling-off","Multi-lender","Full deregulation"], a:3, e:"The framework ensures disclosures, cooling-off, and multi-lender provisions, not deregulation."},
+      {q:"RBI new directions Sept 2025:", o:["Fixed rates only","Deregulation of branches","Exposure limits + faster reporting","Ban variable rates"], a:2, e:"They covered exposure norms & near real-time reporting for transparency."},
+      {q:"Extra authentication needed for:", o:["Cash","Cross-border CNP","Cheque","Micropayments"], a:1, e:"Cross-border Card-Not-Present transactions require extra authentication."},
+      {q:"Easing buffer helps by:", o:["Reduce liquidity","Manage withdrawal risk","Penalize low deposits","Force rates"], a:1, e:"It manages risks of sudden withdrawals from digital banks."},
+      {q:"Change that improves transmission:", o:["Ban variable","Slow changes","Adjust spread earlier","Fix all rates"], a:2, e:"Allowing spread adjustment earlier improves monetary policy transmission."},
+      {q:"Banking Laws (Amendment) Act focus:", o:["Large banks","Governance + depositor protection","Foreign banks","Interest only"], a:1, e:"It mainly improves governance & depositor safety in the banking system."},
+      {q:"Multi-lender rules effective:", o:["May 2025","Jan 2026","Nov 2025","Cancelled"], a:2, e:"Multi-lender provisions are effective from Jan 2026."},
+      {q:"Correct pairing:", o:["Digital Lending-Jan 2025","Banking Laws-Aug 2025","2FA-Jan 2025","Cheque clearing-Jan 2026"], a:1, e:"Digital Lending Directions were enforced in Jan 2025."},
+      {q:"RBI penalties 2025:", o:["Stopped penalties","Monetary on coop banks","Foreign banks only","Non-monetary"], a:1, e:"RBI imposed monetary penalties on cooperative banks for non-compliance in 2025."},
+      {q:"Flexibility for small biz loans:", o:["No changes","Reduce spread earlier","Ban reduction","Fixed only"], a:1, e:"Banks allowed to reduce spreads earlier, helping small businesses."}
+    ];
+
+    function loadQuiz(){
+      const quizDiv=document.getElementById("quiz");
+      questions.forEach((item,index)=>{
+        let qDiv=document.createElement("div");
+        qDiv.className="question";
+        qDiv.innerHTML=`<p><b>Q${index+1}.</b> ${item.q}</p>`;
+        item.o.forEach((opt,i)=>{
+          qDiv.innerHTML+=`<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+        });
+        qDiv.innerHTML+=`<div class="explanation" id="exp${index}">${item.e}</div>`;
+        quizDiv.appendChild(qDiv);
+      });
+    }
+
+    function checkAnswers(){
+      let score=0;
+      questions.forEach((item,index)=>{
+        const selected=document.querySelector(`input[name="q${index}"]:checked`);
+        const labels=document.querySelectorAll(`input[name="q${index}"]`);
+        labels.forEach((opt,i)=>{
+          const parent=opt.parentElement;
+          parent.classList.remove("correct","wrong");
+          if(i===item.a){ parent.classList.add("correct"); }
+          if(selected && parseInt(selected.value)===i && i!==item.a){
+            parent.classList.add("wrong");
+          }
+        });
+        if(selected && parseInt(selected.value)===item.a){ score++; }
+        document.getElementById(`exp${index}`).style.display="block"; // show explanation
+      });
+      document.getElementById("result").innerText=`✅ You scored ${score} / ${questions.length}`;
+    }
+
+    loadQuiz();
+  </script>
+</body>
+</html>
